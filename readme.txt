@@ -35,6 +35,12 @@ This plugin is developed for ClassicPress, but will likely work on WordPress.
 
 # Changelog
  
+### [Version 3.0.3](https://github.com/azurecurve/azrcrv-comment-validator/releases/tag/v3.0.3)
+ * Upgrade UpdateClient.
+ * Update azurecurve plugins list.
+ * Replace jquery with vanilla js.
+ * Remove multisite functionality (plugin will still work on multisite, but no specific functionality is present).
+ 
 ### [Version 3.0.2](https://github.com/azurecurve/azrcrv-comment-validator/releases/tag/v3.0.2)
  * Update settings tabs and css to format th elements correctly.
  

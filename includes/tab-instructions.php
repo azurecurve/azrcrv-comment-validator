@@ -25,35 +25,6 @@ $tab_instructions       = '
 
 	</tr>';
 
-
-if ( ! function_exists( 'is_multisite' ) && is_multisite() ) {
-
-	$tab_instructions .= '
-
-	<tr>
-	
-		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			
-				' . esc_html__( 'Network Settings', 'azrcrv-cv' ) . '
-			
-		</th>
-
-	</tr>
-	
-	<tr>
-	
-		<td scope="row" colspan=2>
-		
-			<p>' .
-
-				esc_html__( 'Mark this box to use network defined settings for comment validation instead of the local site settings; if this option is marked, the other local settings are ignored.', 'azrcrv-cv' ) . '
-			</p>
-			
-		</td>
-		
-	</tr>';
-}
-
 $tab_instructions .= '
 	<tr>
 	

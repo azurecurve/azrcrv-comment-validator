@@ -3,7 +3,7 @@
  * ------------------------------------------------------------------------------
  * Plugin Name:		Comment Validator
  * Description:		Validates comments using a multi-layer scoring engine combining honeypot, timing, JavaScript, rate limiting, content analysis, and IP reputation checks.
- * Version:			3.0.2
+ * Version:			3.0.3
  * Requires CP:		1.0
  * Requires PHP:	7.4
  * Author: 			azurecurve
@@ -94,13 +94,6 @@ require_once dirname( PLUGIN_FILE ) . '/includes/functions-plugin-images.php';
  * Load settings functions.
  */
 require_once dirname( PLUGIN_FILE ) . '/includes/functions-settings.php';
-
-/**
- * Load network settings functions.
- */
-if ( ! function_exists( 'is_multisite' ) && is_multisite() ) {
-	require_once dirname( PLUGIN_FILE ) . '/includes/functions-network-settings.php';
-}
 
 /**
  * Load plugin functionality.

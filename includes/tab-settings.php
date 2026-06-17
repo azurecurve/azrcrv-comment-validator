@@ -40,24 +40,6 @@ $tab_settings = '
 		</th>
 	</tr>';
 
-if ( ! function_exists( 'is_multisite' ) && is_multisite() ) {
-
-	$tab_settings .= '
-	<tr>
-		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			' . esc_html__( 'Network Settings', 'azrcrv-cv' ) . '
-		</th>
-	</tr>
-	<tr>
-		<th scope="row">' . esc_html__( 'Use network settings?', 'azrcrv-cv' ) . '</th>
-		<td>
-			<input name="use_network" type="checkbox" id="use_network" value="1" ' . checked( '1', $options['use_network'], false ) . ' />
-			<label for="use_network">' . esc_html__( 'Use network settings?', 'azrcrv-cv' ) . '</label>
-			<p><span class="description">' . esc_html__( 'If marked, the settings below will be ignored in preference of network settings', 'azrcrv-cv' ) . '</span></p>
-		</td>
-	</tr>';
-}
-
 $tab_settings .= '
 
 	<tr>

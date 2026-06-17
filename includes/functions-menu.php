@@ -37,19 +37,3 @@ function create_admin_menu() {
 		__NAMESPACE__ . '\\display_options'
 	);
 }
-
-/**
- * Add to Network menu.
- */
-function create_network_admin_menu() {
-	if ( function_exists( 'is_multisite' ) && is_multisite() ) {
-		add_submenu_page(
-			'settings.php',
-			PLUGIN_NAME . ' ' . esc_html__( 'Settings', 'azrcrv-cv' ),
-			PLUGIN_NAME,
-			'manage_network_options',
-			PLUGIN_HYPHEN,
-			__NAMESPACE__ . '\\display_network_options'
-		);
-	}
-}

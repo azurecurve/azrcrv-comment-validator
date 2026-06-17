@@ -116,13 +116,6 @@ function save_options() {
 			$options[ $option_name ] = max( 1, intval( $_POST[ $option_name ] ) );
 		}
 
-		$option_name = 'use_network';
-		if ( function_exists( 'is_multisite' ) && is_multisite() ) {
-			$options[ $option_name ] = isset( $_POST[ $option_name ] ) ? 1 : 0;
-		} else {
-			$options[ $option_name ] = 0;
-		}
-
 		update_option( PLUGIN_HYPHEN, $options );
 
 		// Save scoring weights
