@@ -19,7 +19,7 @@ $tab_instructions       = '
 	
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
 			
-				' . esc_html__( 'Protect Usernames', 'azrcrv-cv' ) . '
+				<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Protect Usernames', 'azrcrv-cv' ) . '</h2>
 			
 		</th>
 
@@ -44,7 +44,7 @@ $tab_instructions .= '
 	
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
 			
-				' . esc_html__( 'Comment Length', 'azrcrv-cv' ) . '
+				<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Comment Length', 'azrcrv-cv' ) . '</h2>
 			
 		</th>
 
@@ -67,7 +67,7 @@ $tab_instructions .= '
 	
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
 			
-				' . esc_html__( 'Honeypot', 'azrcrv-cv' ) . '
+				<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Honeypot', 'azrcrv-cv' ) . '</h2>
 			
 		</th>
 
@@ -95,7 +95,7 @@ $tab_instructions .= '
 	
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
 			
-				' . esc_html__( 'Time Delay', 'azrcrv-cv' ) . '
+				<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Time Delay', 'azrcrv-cv' ) . '</h2>
 			
 		</th>
 

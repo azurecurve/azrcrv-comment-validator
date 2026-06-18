@@ -44,7 +44,7 @@ $tab_settings .= '
 
 	<tr>
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			' . esc_html__( 'Protect Usernames', 'azrcrv-cv' ) . '
+			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Protect Usernames', 'azrcrv-cv' ) . '<?h2>
 		</th>
 	</tr>
 	<tr>
@@ -58,7 +58,7 @@ $tab_settings .= '
 
 	<tr>
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			' . esc_html__( 'Comment Length', 'azrcrv-cv' ) . '
+			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Comment Length', 'azrcrv-cv' ) . '</h2>
 		</th>
 	</tr>
 	<tr>
@@ -85,7 +85,7 @@ $tab_settings .= '
 
 	<tr>
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			' . esc_html__( 'Honeypot', 'azrcrv-cv' ) . '
+			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Honeypot', 'azrcrv-cv' ) . '</h2>
 		</th>
 	</tr>
 	<tr>
@@ -106,7 +106,7 @@ $tab_settings .= '
 
 	<tr>
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			' . esc_html__( 'Time Delay', 'azrcrv-cv' ) . '
+			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Time Delay', 'azrcrv-cv' ) . '</h2>
 		</th>
 	</tr>
 	<tr>
@@ -127,7 +127,7 @@ $tab_settings .= '
 
 	<tr>
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			' . esc_html__( 'Rate Limiting', 'azrcrv-cv' ) . '
+			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Rate Limiting', 'azrcrv-cv' ) . '</h2>
 		</th>
 	</tr>
 	<tr>
@@ -140,7 +140,7 @@ $tab_settings .= '
 
 	<tr>
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			' . esc_html__( 'Scoring Thresholds', 'azrcrv-cv' ) . '
+			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Scoring Thresholds', 'azrcrv-cv' ) . '</h2>
 		</th>
 	</tr>
 	<tr>
@@ -160,7 +160,7 @@ $tab_settings .= '
 
 	<tr>
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			' . esc_html__( 'Scoring Weights', 'azrcrv-cv' ) . '
+			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Scoring Weights', 'azrcrv-cv' ) . '</h2>
 		</th>
 	</tr>
 	<tr>

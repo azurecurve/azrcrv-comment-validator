@@ -35,6 +35,9 @@ This plugin is developed for ClassicPress, but will likely work on WordPress.
 
 # Changelog
  
+### [Version 3.0.4](https://github.com/azurecurve/azrcrv-comment-validator/releases/tag/v3.0.4)
+ * Fix headings on settings tabs.
+ 
 ### [Version 3.0.3](https://github.com/azurecurve/azrcrv-comment-validator/releases/tag/v3.0.3)
  * Upgrade UpdateClient.
  * Update azurecurve plugins list.
