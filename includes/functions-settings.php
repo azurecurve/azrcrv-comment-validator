@@ -9,6 +9,13 @@
 namespace azurecurve\CommentValidator;
 
 /**
+ * Prevent direct access.
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	die();
+}
+
+/**
  * Get options including defaults.
  */
 function get_option_with_defaults( $option_name ) {
@@ -24,6 +31,7 @@ function get_option_with_defaults( $option_name ) {
 		'time_delay_seconds'           => 5,
 		'rate_limit_per_minute'        => 5,
 		'use_network'                  => 1,
+		'delete_enabled'               => 0,
 	);
 
 	$options = get_option( $option_name, $defaults );
@@ -116,6 +124,8 @@ function save_options() {
 			$options[ $option_name ] = max( 1, intval( $_POST[ $option_name ] ) );
 		}
 
+		$options['delete_enabled'] = isset( $_POST['delete_enabled'] ) ? 1 : 0;
+
 		update_option( PLUGIN_HYPHEN, $options );
 
 		// Save scoring weights
@@ -138,6 +148,9 @@ function save_options() {
 			if ( isset( $_POST['cvp_thresholds'][ $key ] ) ) {
 				$thresholds[ $key ] = max( 0, intval( $_POST['cvp_thresholds'][ $key ] ) );
 			}
+		}
+		if ( isset( $_POST['cvp_thresholds']['delete'] ) ) {
+			$thresholds['delete'] = max( 1, intval( $_POST['cvp_thresholds']['delete'] ) );
 		}
 		update_option( 'azrcrv-cv-thresholds', $thresholds );
 

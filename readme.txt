@@ -35,6 +35,12 @@ This plugin is developed for ClassicPress, but will likely work on WordPress.
 
 # Changelog
  
+### [Version 3.1.0](https://github.com/azurecurve/azrcrv-comment-validator/releases/tag/v3.1.0)
+ * Add auto-delete feature for high spam scores.
+ * Add direct access check to php files.
+ * Fix plugin icon and banners.
+ * Fix broken heading markup on Protect Usernames settings section.
+
 ### [Version 3.0.4](https://github.com/azurecurve/azrcrv-comment-validator/releases/tag/v3.0.4)
  * Fix headings on settings tabs.
  

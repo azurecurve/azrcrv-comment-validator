@@ -8,6 +8,13 @@
  */
 namespace azurecurve\CommentValidator;
 
+/**
+ * Prevent direct access.
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	die();
+}
+
 // ---------------------------------------------------------------------------
 // Scoring weights & thresholds helpers
 // ---------------------------------------------------------------------------
@@ -272,6 +279,22 @@ function validate_comment( $commentdata ) {
 	$score += $ip_rep;
 	if ( $ip_rep > 0 ) {
 		$reasons[] = 'ip_rep';
+	}
+
+	// ---- AUTO-DELETE ----
+	$delete_enabled   = isset( $options['delete_enabled'] ) ? (int) $options['delete_enabled'] : 0;
+	$delete_threshold = cvp_threshold( 'delete', 16 );
+
+	if ( $delete_enabled && $score >= $delete_threshold ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			cvp_increment_ip_rep( $ip, 2 );
+			do_action( 'azrcrv_cv_comment_auto_deleted', $score, $reasons, $commentdata );
+			wp_die(
+				esc_html__( 'Your comment is awaiting moderation.', 'azrcrv-cv' ),
+				'',
+				[ 'response' => 200 ]
+			);
+		}
 	}
 
 	// ---- DECISION ----

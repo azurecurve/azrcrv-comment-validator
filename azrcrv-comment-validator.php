@@ -3,9 +3,9 @@
  * ------------------------------------------------------------------------------
  * Plugin Name:		Comment Validator
  * Description:		Validates comments using a multi-layer scoring engine combining honeypot, timing, JavaScript, rate limiting, content analysis, and IP reputation checks.
- * Version:			3.0.4
+ * Version:			3.1.0
  * Requires CP:		1.0
- * Requires PHP:	7.4
+ * Requires PHP:	8.2
  * Author: 			azurecurve
  * Author URI:		https://development.azurecurve.co.uk/classicpress-plugins/
  * Plugin URI:		https://development.azurecurve.co.uk/classicpress-plugins/comment-validator/

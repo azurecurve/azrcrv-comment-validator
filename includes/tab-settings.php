@@ -8,6 +8,13 @@
  */
 namespace azurecurve\CommentValidator;
 
+/**
+ * Prevent direct access.
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	die();
+}
+
 $tab_settings_label = PLUGIN_NAME . ' ' . esc_html__( 'Settings', 'azrcrv-cv' );
 
 $weights    = get_option( 'azrcrv-cv-weights', [] );
@@ -44,7 +51,7 @@ $tab_settings .= '
 
 	<tr>
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
-			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Protect Usernames', 'azrcrv-cv' ) . '<?h2>
+			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Protect Usernames', 'azrcrv-cv' ) . '</h2>
 		</th>
 	</tr>
 	<tr>
@@ -157,6 +164,41 @@ $tab_settings .= '
 			<p class="description">' . esc_html__( 'Score at or above this value marks the comment as spam.', 'azrcrv-cv' ) . '</p>
 		</td>
 	</tr>
+
+	<tr>
+		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
+			<h2 class="azrcrv-settings-section-heading">' . esc_html__( 'Auto-Delete', 'azrcrv-cv' ) . '</h2>
+		</th>
+	</tr>
+	<tr>
+		<th scope="row">' . esc_html__( 'Enable auto-delete for high spam scores?', 'azrcrv-cv' ) . '</th>
+		<td>
+			<input name="delete_enabled" type="checkbox" id="delete_enabled" value="1" ' . checked( '1', $options['delete_enabled'] ?? 0, false ) . ' />
+			<label for="delete_enabled">' . esc_html__( 'Enable auto-delete for high spam scores?', 'azrcrv-cv' ) . '</label>
+			<p><span class="description">' . esc_html__( 'When enabled, comments scoring at or above the Delete Threshold are permanently discarded without being stored.', 'azrcrv-cv' ) . '</span></p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row"><label for="cvp_threshold_delete">' . esc_html__( 'Delete Threshold', 'azrcrv-cv' ) . '</label></th>
+		<td>
+			<input name="cvp_thresholds[delete]" type="number" step="1" min="1" id="cvp_threshold_delete" value="' . esc_attr( $thresholds['delete'] ?? 16 ) . '" class="small-text" ' . ( ( $options['delete_enabled'] ?? 0 ) ? '' : 'disabled="disabled"' ) . ' />'
+			. ( ( ( $options['delete_enabled'] ?? 0 ) && ( ( $thresholds['delete'] ?? 16 ) <= ( $thresholds['block'] ?? 7 ) ) )
+				? '<p class="description" style="color:#d63638;">' . esc_html__( 'Warning: Delete Threshold should be higher than the Spam Threshold. Otherwise the spam path is never reached.', 'azrcrv-cv' ) . '</p>'
+				: '' )
+			. '
+			<p class="description">' . esc_html__( 'Score at or above this value permanently deletes the comment. Only active when auto-delete is enabled.', 'azrcrv-cv' ) . '</p>
+		</td>
+	</tr>
+
+	<script>
+	(function() {
+		var cb     = document.getElementById( \'delete_enabled\' );
+		var thresh = document.getElementById( \'cvp_threshold_delete\' );
+		function sync() { thresh.disabled = ! cb.checked; }
+		cb.addEventListener( \'change\', sync );
+		sync();
+	})();
+	</script>
 
 	<tr>
 		<th scope="row" colspan=2 class="azrcrv-settings-section-heading">
